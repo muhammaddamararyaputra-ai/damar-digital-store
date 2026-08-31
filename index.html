@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Damar Digital Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1020;
+            color: white;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1020;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #202943;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #6c63ff;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                radial-gradient(circle at top, #242b58, #0b1020 60%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #6c63ff;
+        }
+
+        .hero p {
+            color: #b5bdd3;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 28px;
+            background: #6c63ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #8179ff;
+        }
+
+        /* SECTION */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #9da6bd;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: #151c31;
+            border: 1px solid #252e49;
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            border-color: #6c63ff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: #25204e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .product h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .product p {
+            color: #9da6bd;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: #7dffb2;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .buy {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: #202943;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .buy:hover {
+            background: #6c63ff;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #10172a;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .about h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #aab3ca;
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #aab3ca;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #070b16;
+            color: #77819a;
+            border-top: 1px solid #202943;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+        /* POPUP DETAIL PRODUK */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #111827;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    line-height: 1.7;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-price {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.modal-buy {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            Adit<span>Digital</span>
+        </div>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#produk">Produk</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome to <span>Damar Digital Store</span>
+            </h1>
+
+            <p>
+                Temukan berbagai produk digital yang praktis,
+                menarik, dan siap digunakan untuk kebutuhanmu.
+            </p>
+
+            <a href="#produk" class="btn">
+                Lihat Produk
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUK -->
+    <section id="produk">
+
+        <div class="section-title">
+            <h2>Produk Digital</h2>
+            <p>Pilih produk yang kamu butuhkan</p>
+        </div>
+
+
+        <div class="products">
+
+            <!-- PRODUK 1 -->
+            <div class="product">
+            
+                <img src="canva.jpg" alt="Template Canva" class="product-image">
+                    
+
+                <h3>Template Canva</h3>
+
+                <p>
+                    Template desain Canva yang simpel,
+                    modern, dan mudah diedit. Cocok untuk tugas sekolah,
+                    promosi, konten media sosial, dan kebutuhan lainnya.
+                </p>
+                <div class="features">
+                    ✓ 100% Bisa Diedit<br>
+                    ✓ Mudah Digunakan<br>
+                    ✓ Siap Pakai<br>
+                </div>
+
+                <div class="price">
+                    Rp10.000
+                </div>
+
+                <a href="https://Wa.me/621933785721?text=Halo%2C%20saya%20mau%20membeli%20Template%20Canva" class="buy">
+                    Beli Sekarang
+                </a>
+
+            </div>
+
+
+            <!-- PRODUK 2 -->
+            <div class="product">
+
+                <div class="product-icon">
+                    
+                </div>
+
+                <img src="CV.jpeg" alt="Template CV"
+                class="product-image">
+
+                <p>
+                    Template CV profesional untuk
+                    kebutuhan sekolah maupun pekerjaan.
+                </p>
+                <div class="features">
+                   ✓ 100% Bisa Diedit<br>
+                   ✓ Mudah Digunakan<br>
+                   ✓ Siap Pakai<br> 
+                </div>
+                <div class="price">
+                    Rp15.000
+                </div>
+
+                <a href="https://Wa.me/621933785721?text=Halo%2C%20saya%20mau%20membeli%20Template%20Canva" class="buy">
+                    Beli Sekarang
+                </a>
+
+            </div>
+
+
+            <!-- PRODUK 3 -->
+            <div class="product">
+
+                <div class="product-icon">
+
+                    </div>
+
+                <img src="Poster.jpeg" alt="Template poster" 
+                class="product-image">
+
+                <p> 
+                    Template poster keren untuk acara,
+                    promosi, dan berbagai kebutuhan.
+                </p>
+                <div class="features">
+                    ✓ Desain Menarik<br>
+                    ✓ Mudah Diedit<br>
+                    ✓ Cocok untuk Berbagai Acara<br>
+                </div>
+                <div class="price">
+                    Rp10.000
+                </div>
+
+                <a href="https://Wa.me/621933785721?text=Halo%2C%20saya%20mau%20membeli%20Template%20Canva" class="buy"target=_blank">
+                    Beli Sekarang
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TENTANG -->
+    <section class="about" id="tentang">
+
+        <div class="about-content">
+
+            <h2>Tentang Damar Digital</h2>
+
+            <p>
+                Damar Digital Store adalah toko digital sederhana
+                yang menyediakan berbagai produk digital untuk
+                membantu kebutuhan desain, sekolah, pekerjaan,
+                dan berbagai kebutuhan lainnya.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- KONTAK -->
+    <section class="contact" id="kontak">
+
+        <div class="section-title">
+
+            <h2>Hubungi Kami</h2>
+
+            <p>
+                Punya pertanyaan atau ingin membeli produk?
+            </p>
+
+            <br>
+
+            <a href="#" class="btn">
+                💬 Hubungi WhatsApp
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        © 2026 Damar Digital Store
+        <br>
+        Semua Hak Dilindungi
+
+    </footer>
+    <div class="modal" id="productModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <h2 id="modalTitle">Template Canva</h2>
+
+        <p id="modalDescription">
+            Template desain Canva yang simpel, modern,
+            dan mudah diedit.
+        </p>
+
+        <div class="modal-price" id="modalPrice">
+            Rp10.000
+        </div>
+
+        <a id="modalBuy"
+           href="#"
+           class="modal-buy"
+           target="_blank">
+            Beli via WhatsApp
+        </a>
+
+    </div>
+</div>
+
+<script>
+function openModal(title, description, price, link) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalDescription").innerText = description;
+    document.getElementById("modalPrice").innerText = price;
+    document.getElementById("modalBuy").href = link;
+
+    document.getElementById("productModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("productModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("productModal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+</script>
+</body>
+</html>
